@@ -4,20 +4,23 @@ int main(void)
 {
     int n;
     int arr[100];
-    if (scanf("%d", &n) != 1) return 0;
+    if (scanf("%d", &n) != 1 || n < 1 || n > 100) return 0;
+
     for (int i = 0; i < n; i++)
     {
-        scanf("%d", &arr[i]);
+        if (scanf("%d", &arr[i]) != 1) return 0;
     }
+
     int target;
-    scanf("%d", &target);
+    if (scanf("%d", &target) != 1) return 0;
 
     int left = 0;
     int right = n - 1;
     int ans = -1;
-    while (left < right)
+
+    while (left <= right)
     {
-        int mid = (left + right) / 2;
+        int mid = left + (right - left) / 2;
         if (arr[mid] == target)
         {
             ans = mid;
@@ -32,6 +35,7 @@ int main(void)
             right = mid - 1;
         }
     }
+
     printf("%d\n", ans);
     return 0;
 }
